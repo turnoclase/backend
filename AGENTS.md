@@ -1,24 +1,34 @@
 # AGENTS.md — TurnoClase Backend
 
+> **Fuente de verdad funcional:** el store `specs` vive en `../specs/` (`openspec store list`).
+> Los specs de este repo son:
+> - `../specs/openspec/specs/generacion-de-codigos/spec.md` (contrato de la Cloud Function `nuevoCodigo`)
+> - `../specs/openspec/specs/modelo-de-datos/spec.md` (esquema de Firestore, incluida `total/aulas`)
+>
+> **La spec manda**: si el código y la spec difieren, primero se corrige la spec (o se crea una
+> tarea de change) y después el código.
+
 ## Descripción del repositorio
 
-Backend de TurnoClase implementado como Firebase Cloud Functions (v2). Expone una única función HTTPS callable que genera códigos únicos de aula para que los profesores puedan compartirlos con sus alumnos.
+Backend de TurnoClase implementado como Firebase Cloud Functions (v2). Expone la función HTTPS callable
+`nuevoCodigo` que genera códigos únicos de aula para que los profesores los compartan con sus alumnos.
 
 ## Función principal
 
 **`nuevoCodigo`** (`functions/index.js`)
 
 - Región: `europe-west1`
-- Requiere App Check válido (rechaza llamadas no verificadas).
-- Incrementa un contador global en Firestore (`total/aulas`) dentro de una transacción y lo codifica con Hashids para producir un código alfanumérico de 5 caracteres (máx. 234.255 aulas).
-- Retorna `{ codigo: "XXXXX" }` o `{ codigo: "?" }` en caso de error.
+- Requiere App Check válido (rechaza llamadas no verificadas)
+- Incrementa el contador global en Firestore (`total/aulas`) dentro de una transacción y lo codifica con
+  **Sqids** (`minLength: 5`, alphabet `'123456789ABCDEFGHIJKLNPQRSTUVXYZ'`)
+- Retorna `{ codigo: "XXXXX" }` o `{ codigo: "?" }` en caso de error
 
 ## Stack tecnológico
 
 - **Runtime:** Node.js 22
 - **Framework:** Firebase Functions v2 (`firebase-functions`) + Firebase Admin SDK
 - **Base de datos:** Firestore
-- **Generación de códigos:** Hashids
+- **Generación de códigos:** Sqids (`sqids`)
 - **Despliegue:** Firebase CLI, dockerizado para el entorno local
 - **Automatización local:** `make` + Docker Compose
 
@@ -62,21 +72,20 @@ backend/
 
 - Todo el código de las funciones reside en `functions/index.js`.
 - Las variables de entorno sensibles van en `.env` (excluido de git); usar `env-example` como plantilla.
+  **`.env` no se lee ni se enseña su contenido.**
 - Toda nueva función debe requerir App Check (`enforceAppCheck: true`) y desplegarse en `europe-west1`.
 - El proyecto Firebase de producción es `turnoclase-eu`.
 
 ## Commits
 
-Al completar cualquier característica o cambio, crear un commit con:
-
-- **Mensaje en español**, en imperativo y conciso (p.ej. `Añadir función para borrar aulas expiradas`).
-- Un commit por característica o cambio cohesionado; no agrupar cambios no relacionados.
+- Mensaje en español, en imperativo y conciso.
+- Un commit por característica o cambio cohesionado.
 - No incluir `node_modules/`, `.env` ni ficheros generados.
 
 ## Consideraciones para agentes
 
 - No modificar `functions/node_modules/` directamente; usar `npm update` o `make update`.
-- El fichero `.env` contiene credenciales reales; no leerlo ni incluir su contenido en el código.
-- Antes de desplegar, verificar que el emulador local funciona correctamente con `make workspace` + `npm run serve`.
 - El contador de Firestore `total/aulas` es el estado global de producción; no resetearlo en pruebas.
 - Al añadir nuevas funciones, seguir el mismo patrón que `nuevoCodigo`: `onCall` con `enforceAppCheck` y región europea.
+- Antes de desplegar, verificar que el emulador local funciona (`make workspace` + `npm run serve`).
+- Al modificar la función `nuevoCodigo`, sincronizar `../specs/openspec/specs/generacion-de-codigos/spec.md` en el mismo commit.

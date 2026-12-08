@@ -20,7 +20,7 @@ Backend de TurnoClase implementado como Firebase Cloud Functions (v2). Expone la
 - Región: `europe-west1`
 - Requiere App Check válido (rechaza llamadas no verificadas)
 - Incrementa el contador global en Firestore (`total/aulas`) dentro de una transacción y lo codifica con
-  **Sqids** (`minLength: 5`, alphabet `'123456789ABCDEFGHIJKLNPQRSTUVXYZ'`)
+  **Sqids** (`minLength: 5`, alphabet `'123456789BCDFGHJKLNPQRSTVXYZ'`)
 - Retorna `{ codigo: "XXXXX" }` o `{ codigo: "?" }` en caso de error
 
 ## Stack tecnológico

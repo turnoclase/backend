@@ -27,7 +27,7 @@ exports.nuevoCodigo = onCall(
 
         const sqids = new Sqids({
             minLength: 5,
-            alphabet: '123456789ABCDEFGHIJKLNPQRSTUVXYZ',
+            alphabet: '123456789BCDFGHJKLNPQRSTVXYZ',
         })
 
         const refContador = db.collection('total').doc('aulas'); // Max: 234255 (9RRRR)

@@ -53,6 +53,30 @@ npm run deploy       # Despliegue directo
 npm run logs         # Ver logs de Cloud Functions
 ```
 
+## Emuladores de Firebase (flujo de tests)
+
+Para el flujo de tests auténtico (unitarios y feature tests de las apps Android/iOS/Vue) hay que arrancar
+la suite de emuladores de Firebase en local — Auth, Firestore y Functions — **nunca** contra el proyecto
+de producción.
+
+**Comando** (desde la raíz de `backend/`):
+
+```bash
+firebase emulators:start --only auth,firestore,functions
+```
+
+**Puertos**: Auth `9099`, Firestore `8080`, Functions `5001`, UI `4000` (`http://127.0.0.1:4000/`).
+
+**Precondiciones**:
+
+- `firebase-tools` instalado (`npm install -g firebase-tools` o `npx firebase-tools`).
+- Dependencias de `functions/` instaladas (`cd functions && npm install`).
+- La versión de Node usada por la CLI no tiene por qué ser exactamente la de `functions/` (la CLI advierte y
+  sigue, pero el comportamiento de producción se valida con Node 22 vía `make deploy`).
+
+El comando anterior se verifica arrancando la suite y comprobando que cada puerto responde
+(`curl http://127.0.0.1:9099/`, `...:8080/`, `...:5001/`, `...:4000/`).
+
 ## Estructura del repositorio
 
 ```

@@ -1,6 +1,6 @@
 # AGENTS.md — TurnoClase Backend
 
-> **Fuente de verdad funcional:** el store `specs` vive en `../specs/` (`openspec store list`).
+> **Fuente de verdad funcional:** el store `turnoclase-specs` vive en `../specs/` (`openspec store list`).
 > Los specs de este repo son:
 > - `../specs/openspec/specs/generacion-de-codigos/spec.md` (contrato de la Cloud Function `nuevoCodigo`)
 > - `../specs/openspec/specs/modelo-de-datos/spec.md` (esquema de Firestore, incluida `total/aulas`)

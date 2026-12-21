@@ -4,6 +4,7 @@ help: _header
 	@echo --------------------
 	@echo build
 	@echo workspace
+	@echo emulator
 	@echo update
 	@echo deploy
 	@echo clean
@@ -19,6 +20,9 @@ build:
 
 workspace:
 	@docker compose run -q --rm node /bin/bash
+
+emulator:
+	@firebase emulators:start --only auth,firestore,functions
 
 update:
 	@docker compose run -q --rm node /bin/sh -c 'cd functions && npm update && npm install firebase-functions@latest firebase-admin@latest --save'

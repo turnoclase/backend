@@ -38,8 +38,9 @@ exports.nuevoCodigo = onCall(
         return db.runTransaction(t => {
             return t.get(refContador)
                 .then(doc => {
-                    contador = doc.data().contador + 1;
-                    t.update(refContador, { contador: contador });
+                    const previo = doc.exists ? doc.data().contador : 0;
+                    contador = (Number.isFinite(previo) ? previo : 0) + 1;
+                    t.set(refContador, { contador: contador }, { merge: true });
                 });
         }).then(() => {
             console.log('Nuevo código generado.');

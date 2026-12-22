@@ -22,7 +22,7 @@ workspace:
 	@docker compose run -q --rm node /bin/bash
 
 emulator:
-	@firebase emulators:start --only auth,firestore,functions
+	@docker compose run -q --rm --service-ports node /bin/sh -c 'firebase emulators:start --only auth,firestore,functions'
 
 update:
 	@docker compose run -q --rm node /bin/sh -c 'cd functions && npm update && npm install firebase-functions@latest firebase-admin@latest --save'

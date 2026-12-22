@@ -3,6 +3,7 @@ ARG NODE_VERSION=latest
 FROM node:${NODE_VERSION}-alpine
 
 RUN apk update && apk add --no-cache \
+    openjdk25-jdk \
     bash \
     nano
 
@@ -16,6 +17,7 @@ RUN npm install -g node-gyp
 WORKDIR /firebase
 
 RUN mkdir -p /home/node/.config && chown node:node /home/node/.config
+RUN mkdir -p /home/node/.cache && chown node:node /home/node/.cache
 
 USER node
 

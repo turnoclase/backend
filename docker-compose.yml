@@ -10,8 +10,18 @@ services:
     volumes:
       - .:/firebase
       - config:/home/node/.config
+      - cache:/home/node/.cache
+      - /Users/widemos/proyectos/turnoclase/private/firestore/firestore.rules:/firestore.rules:ro
     ports:
       - "9005:9005"
+      - "4000:4000"
+      - "4400:4400"
+      - "4500:4500"
+      - "9099:9099"
+      - "9150:9150"
+      - "5001:5001"
+      - "8080:8080"
 
 volumes:
   config:
+  cache:

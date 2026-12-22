@@ -7,6 +7,8 @@ services:
         - NODE_VERSION=${NODE_VERSION}
     tty: true
     hostname: backend
+    environment:
+      - TZ=Europe/Madrid
     volumes:
       - .:/firebase
       - config:/home/node/.config

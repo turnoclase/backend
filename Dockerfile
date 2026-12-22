@@ -5,6 +5,7 @@ FROM node:${NODE_VERSION}-alpine
 RUN apk update && apk add --no-cache \
     openjdk25-jdk \
     bash \
+    tzdata \
     nano
 
 RUN npm install -g firebase-tools
